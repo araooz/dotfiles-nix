@@ -84,7 +84,7 @@ window_rule({
 	animation = "popin",
 })
 window_rule({
-	name = "kittyvolador",
+	name = "kitty volador",
 	match = { class = "kitty-flotante" },
 	float = true,
 	move = { 15, 700 },
@@ -92,6 +92,16 @@ window_rule({
 	animation = "popin",
 	border_size = 0,
 })
+window_rule({
+	name = "yazi volador",
+	match = { class = "yazi-flotante" },
+	float = true,
+	move = { 15, 700 },
+	size = { 600, 375 },
+	animation = "popin",
+	border_size = 0,
+})
+
 window_rule({
 	name = "fileManager",
 	match = { class = "thunar" },

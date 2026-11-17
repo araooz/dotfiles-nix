@@ -148,8 +148,7 @@ bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("/home/falo/.config/rofi/clipboard/cli
 
 bind(" XF86Launch2 ", hl.dsp.exec_cmd("spotify"))
 bind(" XF86Launch2 ", hl.dsp.focus({ workspace = 17 }))
-bind(" XF86Calculator ", hl.dsp.focus({ workspace = 3 }))
-bind(" XF86Calculator ", hl.dsp.exec_cmd("kitty -e yazi"))
+bind(" XF86Calculator ", hl.dsp.exec_cmd('kitty --class "yazi-flotante" -e yazi '))
 
 -----------------------------------------------------------------------------------------------------
 
