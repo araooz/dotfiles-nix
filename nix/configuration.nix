@@ -173,13 +173,6 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
     };
   };
 
-## META
-services.wivrn = {
-  enable = true;
-  openFirewall = true;    # abre los puertos para que los lentes encuentren la laptop
-  autoStart = true;       # WiVRn se activa solo como runtime OpenXR al conectar los lentes
-  highPriority = true;
-};
 ##     BLUETOOTH
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;  # No encender BT automáticamente al iniciar/resumir
