@@ -15,9 +15,9 @@ color() { sed -n "s/^\$$1 *= *rgb(\(.*\))/\1/p" ~/.config/hypr/colors.conf; }
 # porcentaje alineado a 3 cifras (como {capacity: >3} en waybar): el ancho no cambia
 text=$(printf '%s %3s%%' "$icon" "$capacity")
 if [ "$status" = "Charging" ]; then
-    echo "<span color='#$(color green)'>$text</span>"
+	echo "<span color='#$(color green)'>$text</span>"
 elif [ "$capacity" -le 15 ]; then
-    echo "<span color='#$(color red)'>$text</span>"
+	echo "<span color='#$(color red)'>$text</span>"
 else
-    echo "$text"
+	echo "$text"
 fi

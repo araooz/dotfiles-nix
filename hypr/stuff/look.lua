@@ -5,56 +5,56 @@
 -- colores generados por nix/theme.nix
 local ok, colors = pcall(require, "stuff.colors")
 if not ok then
-    colors = { accent = "e0afff" } -- respaldo si aun no se hizo rebuild
+	colors = { accent = "e0afff" } -- respaldo si aun no se hizo rebuild
 end
 
 hl.config({
-    general = {
-        gaps_in          = 4,
-        gaps_out         = 20,
-        border_size      = 0,
+	general = {
+		gaps_in = 4,
+		gaps_out = 20,
+		border_size = 0,
 
-        col              = {
-            -- rgba(bbbb0088) #rgba(880808ee) rgba(080899ee) 45deg
-            active_border   = "rgba(" .. colors.accent .. "ee)",
-            inactive_border = "rgba(" .. colors.accent .. "44)",
-        },
+		col = {
+			-- rgba(bbbb0088) #rgba(880808ee) rgba(080899ee) 45deg
+			active_border = "rgba(" .. colors.accent .. "ee)",
+			inactive_border = "rgba(" .. colors.accent .. "44)",
+		},
 
-        -- Set to true enable resizing windows by clicking and dragging on borders and gaps
-        resize_on_border = false,
+		-- Set to true enable resizing windows by clicking and dragging on borders and gaps
+		resize_on_border = false,
 
-        -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/
-        -- Habilitado para menos input lag en juegos fullscreen
-        allow_tearing    = true,
+		-- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/
+		-- Habilitado para menos input lag en juegos fullscreen
+		allow_tearing = true,
 
-        layout           = "dwindle",
-    },
+		layout = "dwindle",
+	},
 
-    decoration = {
-        rounding         = 20,
-        rounding_power   = 2,
+	decoration = {
+		rounding = 20,
+		rounding_power = 2,
 
-        -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
-        inactive_opacity = 0.8,
+		-- Change transparency of focused and unfocused windows
+		active_opacity = 1.0,
+		inactive_opacity = 0.8,
 
-        shadow           = {
-            enabled      = false,   -- Desactivado para liberar recursos GPU
-        },
+		shadow = {
+			enabled = false, -- Desactivado para liberar recursos GPU
+		},
 
-        -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Blur/
-        blur             = {
-            enabled  = true,
-            size     = 3,
-            passes   = 1,       -- Reducido de 3 a 1 para liberar GPU
+		-- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Blur/
+		blur = {
+			enabled = true,
+			size = 3,
+			passes = 1, -- Reducido de 3 a 1 para liberar GPU
 
-            vibrancy = 0.1696,
-        },
-    },
+			vibrancy = 0.1696,
+		},
+	},
 
-    animations = {
-        enabled = true, -- yes, please :)
-    },
+	animations = {
+		enabled = true, -- yes, please :)
+	},
 })
 
 -- Curvas y animaciones por defecto

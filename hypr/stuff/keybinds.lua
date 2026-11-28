@@ -95,6 +95,9 @@ gesture({
 ---------------------------------------------- MOUSE ----------------------------------------------------
 bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+-- botones laterales del mouse
+bind("mouse:276", hl.dsp.focus({ workspace = "e+1" }))
+bind("mouse:275", hl.dsp.focus({ workspace = "e-1" }))
 bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
@@ -137,7 +140,7 @@ bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 -- menu de apagado
 bind(mainMod .. "+ F1", hl.dsp.exec_cmd("/home/falo/.config/rofi/powermenu/type-2/powermenu.sh"))
 -- bluetooth
-bind(mainMod .. " + B", hl.dsp.exec_cmd('kitty --class "bluetui" -e bluetui'))
+bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call panel toggleBluetooth"))
 -- nmtui bindeado y flotante
 bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd('kitty --class "kitty-flotante"'))
 -- panel lateral: wifi + notificaciones (quickshell)
