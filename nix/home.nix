@@ -86,7 +86,7 @@ in
     ripgrep     #para nvim telescope
     fd          #para nvim telescope
     fzf         #para nvim fzf-lua (picker)
-    jdk21   #JDK para java
+	jdk21   #JDK para java
     maven 
     graphviz-nox  # dots para compi
     jq
@@ -133,7 +133,6 @@ in
     mangohud          # Overlay de FPS, frametime, GPU/CPU usage
     prismlauncher
 #testeo
-	kdePackages.dolphin
 
 # 
 	godot

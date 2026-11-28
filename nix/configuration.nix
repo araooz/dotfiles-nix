@@ -119,16 +119,15 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
 # spicetify  
   programs.spicetify = {
     enable = true;
-    theme = spicePkgs.themes.hazy;
+	theme = spicePkgs.themes.text; 
     enabledExtensions = with spicePkgs.extensions; [
-      shuffle         #Reemplaza el algoritmo aleatorio de Spotify por uno realmente aleatorio
-      hidePodcasts    
-      adblock
-      keyboardShortcut
+			shuffle         #Reemplaza el algoritmo aleatorio de Spotify por uno realmente aleatorio
+			hidePodcasts
+			adblock
     ];
     enabledCustomApps = with spicePkgs.apps; [
-      #marketplace
-      ncsVisualizer
+      # marketplace
+	  # ncsVisualizer
     ];
   };
 
@@ -293,9 +292,16 @@ virtualisation.docker.enable = true;
 
 
 
-#para que nixos pueda ejecutar binarios externos (mason)
+  #para que nixos pueda ejecutar binarios externos (mason, minecraft-launcher)
   programs.nix-ld.enable = true;
-
+  programs.nix-ld.libraries = with pkgs; [
+    glib gtk3 gdk-pixbuf pango cairo atk at-spi2-atk
+    nss nspr dbus expat libdrm mesa libgbm alsa-lib libpulseaudio
+    libx11 libxcomposite libxdamage libxext
+    libxfixes libxrandr libxcb libxcursor
+    libxi libxtst libxrender libxkbcommon
+    libGL openal libsecret zlib curl cups
+  ];
 
 
 
