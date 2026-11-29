@@ -376,6 +376,40 @@ gtk = {
 #BRILLO
   services.swayosd.enable = true;
 
+# INACTIVIDAD: atenua -> bloquea -> apaga pantalla -> suspende
+#   videos/juegos que pidan idle-inhibit (mpv, zen con video) lo pausan solos
+#   dpms va en sintaxis lua porque hyprctl dispatch ahora evalua hl.dispatch(...)
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        lock_cmd = "pidof hyprlock || hyprlock";
+        before_sleep_cmd = "loginctl lock-session"; # bloquea antes de suspender
+        after_sleep_cmd = ''hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' '';
+      };
+      listener = [
+        { # 2.5 min: baja el brillo
+          timeout = 150;
+          on-timeout = "brightnessctl -s set 10%";
+          on-resume = "brightnessctl -r";
+        }
+        { # 5 min: bloquea
+          timeout = 300;
+          on-timeout = "loginctl lock-session";
+        }
+        { # 5.5 min: apaga la pantalla
+          timeout = 330;
+          on-timeout = ''hyprctl dispatch 'hl.dsp.dpms({ action = "off" })' '';
+          on-resume = ''hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' && brightnessctl -r'';
+        }
+        { # 15 min: suspende
+          timeout = 900;
+          on-timeout = "systemctl suspend";
+        }
+      ];
+    };
+  };
+
 
 
 

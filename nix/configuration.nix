@@ -34,22 +34,19 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
       gfxmodeEfi = "1920x1080";
 
       theme = pkgs.stdenv.mkDerivation {
-        pname = "marathon-grub-theme";
-        version = "main";
-  
+        pname = "lobocorp-grub-theme";
+        version = "0-unstable-4c5b99e";
+
         src = pkgs.fetchFromGitHub {
-          owner = "Woysful";
-          repo = "Marathon-Grub-Themes";
-          rev = "main"; # Rama objetivo
-          hash = "sha256-WcPuFoyIESUwSmOa6wK6+3p7O13l+eziHU4jIEIY9Pw="; 
+          owner = "rats-scamper";
+          repo = "LoboGrubTheme";
+          rev = "4c5b99e2913ed3d9c534b9cb4b2381ccd0d58ce6"; # commit fijo para que el hash no se rompa
+          hash = "sha256-SSMJ/f90rxisDmoF1ueL52urNF2+b4JFgMGgcWnTsdc=";
         };
-  
+
         installPhase = ''
           mkdir -p $out
-          cp -r Marathon-NewCascadia/* $out/
-          
-          # NixOS requiere obligatoriamente que el archivo se llame "theme.txt"
-          mv $out/theme_900p-1080p.txt $out/theme.txt
+          cp -r lobocorp/* $out/
         '';
     };
     };
