@@ -141,7 +141,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
     wget curl 
     hyprlock hyprpaper rofi wev
     brightnessctl
-    os-prober efibootmgr
+    efibootmgr
 #me esta llegando al huevo q no se actualice correctamente
     waybar
     docker-compose             #no lo utilizo ni creo hacerlo este ciclo
@@ -166,16 +166,11 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
 # BATERIA
   services.tlp = {
     enable = true;
-    settings = {
-      START_CHARGE_THRESH_BAT0 = 75; 
-      STOP_CHARGE_THRESH_BAT0 = 80; 
-    };
   };
 
 ##     BLUETOOTH
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;  # No encender BT automáticamente al iniciar/resumir
-  services.blueman.enable = true;
 
   # Guardar y restaurar el estado del Bluetooth al suspender/resumir
   systemd.services.bluetooth-suspend = {
