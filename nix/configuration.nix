@@ -32,6 +32,8 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
       copyKernels =             false;
 
       gfxmodeEfi = "1920x1080";
+      # sin esto, al elegir una entrada se ve el fondo gris "NixOS" mientras carga el kernel
+      splashImage = null;
 
       theme = pkgs.stdenv.mkDerivation {
         pname = "lobocorp-grub-theme";
@@ -63,7 +65,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
   # arranque silencioso: sin mensajes del kernel encima de la animacion
   boot.consoleLogLevel = 3;
   boot.initrd.verbose = false;
-  boot.kernelParams = [ "quiet" "splash" "udev.log_level=3" "rd.systemd.show_status=auto" ];
+  boot.kernelParams = [ "quiet" "splash" "udev.log_level=3" "rd.systemd.show_status=auto" "vt.global_cursor_default=0" ]; # sin cursor parpadeando en el tty
 
 #---------------------------------------------|
   networking.hostName = "nixos-btw";         #|
@@ -73,14 +75,32 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
   services.xserver.xkb.layout = "latam";     #|
 #---------------------------------------------|
 
-# login automático para el usuario falo
-  services.getty.autologinUser = "falo";
-#hyprland on startup
-  environment.loginShellInit = ''
-    if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-      exec start-hyprland
-    fi
-  '';
+# login automático directo a hyprland con greetd (sin pasar por el tty ni mostrar texto)
+#   initial_session: al prender entra solo como falo
+#   default_session: si cierras hyprland, sale tuigreet para volver a entrar
+  services.greetd = {
+    enable = true;
+    settings = {
+      initial_session = {
+        command = "start-hyprland";
+        user = "falo";
+      };
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd start-hyprland";
+        user = "greeter";
+      };
+    };
+  };
+  # que los logs de greetd no se impriman encima del tty
+  systemd.services.greetd.serviceConfig = {
+    Type = "idle";
+    StandardInput = "tty";
+    StandardOutput = "tty";
+    StandardError = "journal";
+    TTYReset = true;
+    TTYVHangup = true;
+    TTYVTDisallocate = true;
+  };
 
 ##     USUARIO  
   users.mutableUsers = true;
