@@ -96,6 +96,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.dconf.enable = true;
   programs.zsh.enable = true;
 # hyrprland
+  services.hypridle.enable = true;
   programs.hyprland = {
     enable = true;
     package = pkgs.hyprland;
