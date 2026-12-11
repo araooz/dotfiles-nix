@@ -2,27 +2,29 @@
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 local window_rule = hl.window_rule
 
--- browser
+-- browser y whatsapp
 window_rule({
 	name = "browser",
 	match = { class = "zen" },
-	border_size = 0,
+	rounding = 20,
+})
+window_rule({
+	name = "whatsapp",
+	match = { class = "zen-whatsapp" },
+	workspace = "20",
 	rounding = 20,
 })
 -- steam, spotify, discord
 window_rule({ match = { class = "steam" }, workspace = "10" })
+window_rule({ match = { class = "discord" }, workspace = "18" })
 window_rule({
 	name = "spotify",
-	match = { class = "Spotify" },
-	border_size = 0,
+	match = { class = "spotify" },
 	pseudo = true,
 	size = { 1750, 1000 },
 	rounding = 20,
 	workspace = "17",
 })
---window_rule({ match = { class = "Spotify" }, workspace = "17" })
-window_rule({ match = { class = "discord" }, workspace = "18" })
-
 -- multimetida
 window_rule({
 	name = "imagenes",
@@ -38,43 +40,8 @@ window_rule({
 	center = true,
 	size = { 1600, 900 },
 })
+
 -- varios
-window_rule({
-	name = "whatsapp",
-	match = { class = "com.rtosta.zapzap" },
-	workspace = "20",
-	border_size = 0,
-})
-window_rule({
-	name = "EXPECTADOOR",
-	match = { class = "EXPECTADOOR" },
-	workspace = "2",
-	border_size = 0,
-})
-window_rule({
-	name = "abrir en whatsapp",
-	match = {
-		class = "com.rtosta.zapzap",
-		title = "negative:^ZapZap$",
-	},
-	workspace = "20",
-	border_size = 0,
-	rounding = 20,
-	float = true,
-	move = { 9, 55 },
-	size = { 700, 500 },
-	animation = "popin",
-})
-window_rule({
-	name = "wifi",
-	match = { class = "wifi" },
-	float = true,
-	center = true,
-	size = { 600, 350 },
-	animation = "popin",
-	border_size = 0,
-	rounding = 20,
-})
 window_rule({
 	name = "gtk",
 	match = { class = "xdg-desktop-portal-gtk" },
@@ -90,7 +57,6 @@ window_rule({
 	move = { 15, 700 },
 	size = { 600, 375 },
 	animation = "popin",
-	border_size = 0,
 })
 window_rule({
 	name = "yazi volador",
@@ -99,9 +65,7 @@ window_rule({
 	move = { 15, 700 },
 	size = { 600, 375 },
 	animation = "popin",
-	border_size = 0,
 })
-
 window_rule({
 	name = "fileManager",
 	match = { class = "thunar" },
@@ -110,16 +74,6 @@ window_rule({
 	pseudo = true,
 	center = true,
 	size = { 1000, 800 },
-	border_size = 0,
-	rounding = 20,
-})
-window_rule({
-	name = "bluetooth",
-	match = { class = "bluetui" },
-	float = true,
-	size = { 800, 400 },
-	move = { 855, 619 },
-	border_size = 0,
 	rounding = 20,
 })
 window_rule({
@@ -139,7 +93,6 @@ window_rule({
 		class = "zoom",
 		title = "negative:^Reunión$",
 	},
-
 	float = true,
 	no_anim = true,
 	no_shadow = true,

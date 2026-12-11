@@ -2,9 +2,13 @@
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprlock")
+
 	-- Exportar variables de entorno necesarias para portales XDG y OBS screencapture
 	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
-	hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
+	hl.exec_cmd(
+		"systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP XDG_SESSION_TYPE"
+	)
 
 	-- panel lateral (wifi, bluetooth, notificaciones): servicio en nix/home.nix que se reinicia solo.
 	-- Se exporta el entorno en el mismo comando para que no arranque antes de tener WAYLAND_DISPLAY.
@@ -22,9 +26,8 @@ hl.on("hyprland.start", function()
 
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
-	hl.exec_cmd("zapzap")
 	hl.exec_cmd("zen")
-	hl.exec_cmd("hyprlock")
+	hl.exec_cmd("sh -c 'sleep 3 && zen -P whatsapp --new-instance --name zen-whatsapp --class zen-whatsapp --new-window https://web.whatsapp.com'")
 
 	-- portapapeles
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
