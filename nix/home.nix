@@ -98,7 +98,7 @@ in
     #postman
     #jetbrains.idea
     #jetbrains.webstorm
-    jetbrains.clion
+	#jetbrains.clion
     codex
     claude-code
 # utilidades
