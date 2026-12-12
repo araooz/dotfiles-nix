@@ -165,6 +165,8 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
     docker-compose             #no lo utilizo ni creo hacerlo este ciclo
 #virtualisacion
     dnsmasq
+# juego 
+	heroic
   ];
 #------------------------------------------------------------
 
