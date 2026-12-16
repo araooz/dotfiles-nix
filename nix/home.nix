@@ -119,7 +119,6 @@ in
     zoom-us
     discord
     obsidian
-    zapzap
     onlyoffice-desktopeditors
     davinci-resolve
     obs-studio
@@ -133,6 +132,7 @@ in
     mangohud          # Overlay de FPS, frametime, GPU/CPU usage
     prismlauncher
 #testeo
+	spotifast
 
 # 
 	godot

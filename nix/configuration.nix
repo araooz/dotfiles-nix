@@ -64,8 +64,8 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
   boot.initrd.kernelModules = [ "amdgpu" ];
   # arranque silencioso: sin mensajes del kernel encima de la animacion
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
-  boot.kernelParams = [ "quiet" "splash" "udev.log_level=3" "rd.systemd.show_status=auto" "vt.global_cursor_default=0" ]; # sin cursor parpadeando en el tty
+  # boot.initrd.verbose ya no existe (se elimino el stage 1 scripted); con systemd en el initrd lo silencian los rd.* de abajo
+  boot.kernelParams = [ "quiet" "splash" "udev.log_level=3" "rd.udev.log_level=3" "rd.systemd.show_status=auto" "vt.global_cursor_default=0" ]; # sin cursor parpadeando en el tty
 
 #---------------------------------------------|
   networking.hostName = "nixos-btw";         #|
