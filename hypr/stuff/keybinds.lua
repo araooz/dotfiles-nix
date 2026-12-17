@@ -35,17 +35,17 @@ for i = 1, 10 do
 	bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-bind(mainMod .. " + S", hl.dsp.focus({ workspace = 17 }))
-bind(mainMod .. " + D", hl.dsp.focus({ workspace = 18 }))
+bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("music"))
+bind(mainMod .. " +  ALT +  S", hl.dsp.window.move({ workspace = "special:music" }))
+bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("discord"))
+bind(mainMod .. " + SHIFT + D", hl.dsp.window.move({ workspace = "special:discord" }))
 bind(mainMod .. " + E", hl.dsp.focus({ workspace = 19 }))
-bind(mainMod .. " + W", hl.dsp.focus({ workspace = 20 }))
-bind(mainMod .. " +  ALT +  S", hl.dsp.window.move({ workspace = 17 }))
-bind(mainMod .. " + SHIFT + D", hl.dsp.window.move({ workspace = 18 }))
 bind(mainMod .. " + SHIFT + E", hl.dsp.window.move({ workspace = 19 }))
-bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = 20 }))
+bind(mainMod .. " + W", hl.dsp.workspace.toggle_special("whatsapp"))
+bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:whatsapp" }))
 -- Example special workspace (scratchpad)
-bind("F1", hl.dsp.workspace.toggle_special("magic"))
-
+bind(mainMod .. "+ F1", hl.dsp.workspace.toggle_special("magic"))
+bind(mainMod .. " + SHIFT + F1", hl.dsp.window.move({ workspace = "special:magic" }))
 ---------------------------------------------- TRACKPAD ----------------------------------------------------
 -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/
 gesture({
@@ -138,7 +138,7 @@ bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e btop"))
 -- bloqueo de pantalla
 bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 -- menu de apagado
-bind(mainMod .. "+ F1", hl.dsp.exec_cmd("/home/falo/.config/rofi/powermenu/type-2/powermenu.sh"))
+bind("F1", hl.dsp.exec_cmd("/home/falo/.config/rofi/powermenu/type-2/powermenu.sh"))
 -- bluetooth
 bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call panel toggleBluetooth"))
 -- nmtui bindeado y flotante
@@ -149,8 +149,8 @@ bind(mainMod .. " + A", hl.dsp.exec_cmd("qs ipc call panel toggle"))
 -- Atajo de teclado para abrir el historial del portapapeles
 bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("/home/falo/.config/rofi/clipboard/clipboard.sh"))
 
-bind(" XF86Launch2 ", hl.dsp.exec_cmd("spotify"))
-bind(" XF86Launch2 ", hl.dsp.focus({ workspace = 17 }))
+bind(" XF86Launch2 ", hl.dsp.exec_cmd("ytm-rs"))
+bind(" XF86Launch2 ", hl.dsp.workspace.toggle_special("music"))
 bind(" XF86Calculator ", hl.dsp.exec_cmd('kitty --class "yazi-flotante" -e yazi '))
 
 -----------------------------------------------------------------------------------------------------
