@@ -15,6 +15,10 @@
 		url = "github:Gerg-L/spicetify-nix";
     	inputs.nixpkgs.follows = "nixpkgs";
 	};	
+    ytm-rs = {
+      url = "github:grapedjuice/ytm-rs/v0.4.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {

@@ -132,8 +132,7 @@ in
     mangohud          # Overlay de FPS, frametime, GPU/CPU usage
     prismlauncher
 #testeo
-	spotifast
-
+	inputs.ytm-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
 # 
 	godot
   ];

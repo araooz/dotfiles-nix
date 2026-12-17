@@ -41,6 +41,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "spicetify-nix": "spicetify-nix",
+        "ytm-rs": "ytm-rs",
         "zen-browser": "zen-browser"
       }
     },
@@ -77,6 +78,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "ytm-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796939187,
+        "narHash": "sha256-ZnBSaE12Nj3NeHobdBXSkumHEW3Nv8VhjLQA8FAzJ8Y=",
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "rev": "03bbe4e4e0f6bbec7437da1817b65141f3fb8105",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grapedjuice",
+        "ref": "v0.4.2",
+        "repo": "ytm-rs",
         "type": "github"
       }
     },
