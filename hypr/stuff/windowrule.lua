@@ -9,7 +9,7 @@ window_rule({
 })
 -- workspace special
 window_rule({
-	match = { class = "zen-whatsapp" },
+	match = { class = "zapfast" },
 	workspace = "special:whatsapp",
 	pseudo = true,
 	size = { 1100, 1000 },

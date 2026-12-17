@@ -27,7 +27,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("zen")
-	hl.exec_cmd("sh -c 'sleep 3 && zen -P whatsapp --new-instance --name zen-whatsapp --class zen-whatsapp --new-window https://web.whatsapp.com'")
+	hl.exec_cmd("zapfast")
 
 	-- portapapeles
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
