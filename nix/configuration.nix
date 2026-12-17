@@ -102,7 +102,12 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
     TTYVTDisallocate = true;
   };
 
-##     USUARIO  
+## keyring (Secret Service por D-Bus) para apps que guardan credenciales (zapfast, etc.)
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true; # desbloquea el keyring al loguear con tuigreet
+  programs.seahorse.enable = true; # GUI para gestionar el keyring
+
+##     USUARIO
   users.mutableUsers = true;
   users.users.falo = {
     isNormalUser = true;
