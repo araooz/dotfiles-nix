@@ -19,6 +19,10 @@
       url = "github:grapedjuice/ytm-rs/v0.4.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rustcord = {
+      url = "github:VRonGitHub/RustCord/v0.4.50";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {

@@ -15,7 +15,7 @@ window_rule({
 	size = { 1100, 1000 },
 })
 window_rule({
-	match = { class = "discord" },
+	match = { class = "rustcord" },
 	workspace = "special:discord",
 	pseudo = true,
 	size = { 1750, 1000 },

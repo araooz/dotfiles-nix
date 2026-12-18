@@ -105,6 +105,7 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
 ## keyring (Secret Service por D-Bus) para apps que guardan credenciales (zapfast, etc.)
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true; # desbloquea el keyring al loguear con tuigreet
+  security.pam.services.hyprlock.enableGnomeKeyring = true;
   programs.seahorse.enable = true; # GUI para gestionar el keyring
 
 ##     USUARIO

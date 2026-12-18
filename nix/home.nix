@@ -2,8 +2,6 @@
 { config, pkgs, inputs,  ... }:
 
 let
-  # Zen con el ffmpeg del sistema: su decodificador propio no soporta AAC,
-  # y sin AAC los videos de Instagram/Facebook suenan en silencio.
   zen = pkgs.symlinkJoin {
     name = "zen-browser-ffmpeg";
     paths = [ inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default ];
@@ -12,6 +10,12 @@ let
       wrapProgram $out/bin/zen --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs.ffmpeg ]}
     '';
   };
+
+  ytm-rs = inputs.ytm-rs.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  rustcord = inputs.rustcord.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.git ];
+  });
 in
 {
   imports = [ ./theme.nix ]; # colores y fuente de todo el sistema
@@ -119,6 +123,8 @@ in
     zoom-us
     discord
 	zapfast
+	ytm-rs
+	rustcord # con git en el build (ver arriba)
     obsidian
     onlyoffice-desktopeditors
     davinci-resolve
@@ -133,7 +139,8 @@ in
     mangohud          # Overlay de FPS, frametime, GPU/CPU usage
     prismlauncher
 #testeo
-	inputs.ytm-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+
 # 
 	godot
   ];

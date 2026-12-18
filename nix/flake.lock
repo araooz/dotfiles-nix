@@ -40,9 +40,31 @@
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "rustcord": "rustcord",
         "spicetify-nix": "spicetify-nix",
         "ytm-rs": "ytm-rs",
         "zen-browser": "zen-browser"
+      }
+    },
+    "rustcord": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797482716,
+        "narHash": "sha256-CDvyhCTP86rsn00+hTkp3U7LZvWN8uReQ/AowwSv7MQ=",
+        "owner": "VRonGitHub",
+        "repo": "RustCord",
+        "rev": "6c94fd7956b16ba64801ce4c9b69475656c0054c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "VRonGitHub",
+        "ref": "v0.4.50",
+        "repo": "RustCord",
+        "type": "github"
       }
     },
     "spicetify-nix": {

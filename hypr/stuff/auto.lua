@@ -2,7 +2,7 @@
 ---- AUTOSTART ----
 -------------------
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprlock")
+	hl.exec_cmd("gnome-keyring-daemon --start --components=secrets >/dev/null; hyprlock; zapfast")
 
 	-- Exportar variables de entorno necesarias para portales XDG y OBS screencapture
 	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
@@ -27,7 +27,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("zen")
-	hl.exec_cmd("zapfast")
 
 	-- portapapeles
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
