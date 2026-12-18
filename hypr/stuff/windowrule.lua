@@ -35,7 +35,7 @@ window_rule({
 	size = { 1600, 900 },
 })
 -- varios
-window_rule({ match = { class = "steam" }, workspace = "10" })
+window_rule({ match = { class = "^(steam|Hollow Knight Silksong)$" }, workspace = "10" })
 window_rule({
 	name = "gtk",
 	match = { class = "xdg-desktop-portal-gtk" },

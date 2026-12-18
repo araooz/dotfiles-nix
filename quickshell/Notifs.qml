@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Services.Notifications
+import Quickshell.Services.Pipewire
 
 // Servidor de notificaciones (reemplaza a swaync)
 Singleton {
@@ -102,6 +103,48 @@ Singleton {
 	}
 
 	onPanelOpenChanged: if (panelOpen) popups = []
+	// al activar no molestar se van tambien los popups que ya estaban en pantalla
+	onDndChanged: if (dnd) popups = []
+
+	// Estas apps hacen sonar su propio aviso (no pasa por aqui): con no molestar
+	// se silencia su audio en PipeWire. OJO: tambien silencia una llamada de discord.
+	readonly property var quietApps: /zapfast|discord|rustcord|vesktop/i
+	// flujos de reproduccion de todas las apps (hay que seguirlos para leer sus propiedades)
+	readonly property var outStreams: Pipewire.nodes.values.filter(n => n.type === PwNodeType.AudioOutStream)
+
+	PwObjectTracker {
+		objects: root.outStreams
+	}
+
+	Instantiator {
+		model: ScriptModel {
+			values: root.outStreams
+		}
+
+		delegate: QtObject {
+			required property PwNode modelData
+			readonly property var props: modelData.properties
+			readonly property bool quiet: modelData.ready && root.quietApps.test(`${props["application.name"] ?? ""} ${props["application.process.binary"] ?? ""} ${modelData.name}`)
+			// muted = dnd siempre (tambien al quitarlo, porque wireplumber recuerda el mute por app)
+			readonly property bool want: quiet && root.dnd
+
+			function apply() {
+				if (quiet && modelData.audio && modelData.audio.muted !== want)
+					modelData.audio.muted = want;
+			}
+			onWantChanged: apply()
+			onQuietChanged: apply()
+			Component.onCompleted: apply()
+
+			// wireplumber aplica el mute guardado un poco despues de crear el flujo
+			readonly property Connections audioWatch: Connections {
+				target: modelData.audio
+				function onMutedChanged() {
+					apply();
+				}
+			}
+		}
+	}
 
 	// estado para el icono de la campana en waybar (custom/notification, signal 8)
 	readonly property string state: (dnd ? "dnd-" : "") + (list.length > 0 ? "notification" : "none")
